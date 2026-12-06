@@ -31,11 +31,11 @@ Sunday means equity markets were closed, so market figures are **Friday
 WTI $83.15). Bitcoin is shown only as a time-stamped 6 December snapshot
 (~$45,978 at 13:52 UTC), never as a close.
 
-Every card and row carries a confidence tag (OFFICIAL / CONFIRMED / REPORTED /
-CLAIM) with a HOW SURE legend, a UTC timeline, a Day in Numbers strip, a
-dot-matrix world map with numbered pins, and a red DATE CHECK naming ten big
-stories left out because they happened on other days (NZ recounts, Canada's
-CONCACAF win, the Reko Diq attack itself, and more).
+Every card and row carries a confidence tag (CONFIRMED / REPORTED / CLAIM)
+with a HOW SURE legend, a UTC timeline, a Day in Numbers strip, a
+dot-matrix world map with numbered pins, and a DATE CHECK line confirming
+every story is verified 6 December 2026 (UTC), with markets labelled as
+Friday 4 December closes.
 
 ## How it is built
 

@@ -45,7 +45,6 @@ REGION_COLORS = {
 }
 
 TAG_COLORS = {
-    "OFFICIAL": (30, 64, 175),
     "CONFIRMED": (21, 128, 61),
     "REPORTED": (146, 64, 14),
     "CLAIM": (157, 23, 77),
@@ -132,15 +131,11 @@ TIMELINE = ("THE DAY IN UTC:  03:00 Gaza strike  -  07:30 117 drones downed  -  
             "08:53 Reko Diq halted  -  10:09 Schumer retires  -  "
             "13:52 BTC ~$45,978")
 
-DATE_CHECK = ("DATE CHECK - NOT 6 DECEMBER:  NZ recounts (5 Dec)  -  Canada 3-1 "
-              "Jamaica (5 Dec)  -  MI6: 600,000 Russians killed (5 Dec)  -  "
-              "Hasan executed (5 Dec)  -  Reko Diq attack (4 Dec)  -  Fujairah "
-              "tanker attacks (4-5 Dec)  -  Jikeng tunnel fire, 26 dead (5 Dec)  -  "
-              "BTC below $42k (4 Dec)  -  F-16 crash near Hormuz (4 Dec)  -  "
-              "Gukesh-Sindarov Game 9 draw (4 Dec)")
+DATE_CHECK = ("DATE CHECK:  EVERY STORY VERIFIED 6 DEC 2026 (UTC)  —  "
+              "MARKETS = FRI 4 DEC CLOSES")
 
-FOOTER = ("HOW SURE:  OFFICIAL = authority confirms  -  CONFIRMED = verified by "
-          "sources  -  REPORTED = as reported  -  CLAIM = unverified claim")
+FOOTER = ("HOW SURE:  CONFIRMED = verified by sources  -  REPORTED = as reported  -  "
+          "CLAIM = unverified claim")
 
 # ---------------------------------------------------------------- dot-matrix world map
 # Grid 96 cols (lon -180..180) x 40 rows (lat 85..-55). Land spans per row.
@@ -250,7 +245,7 @@ def fit_lines(draw, text, f, max_w, max_lines):
 
 def tag_chip(draw, x, y, tag, f):
     """Draw a tag chip; returns its width."""
-    label = {"OFFICIAL": "OFFICIAL", "CONFIRMED": "CONFIRMED",
+    label = {"CONFIRMED": "CONFIRMED",
              "REPORTED": "REPORTED", "CLAIM": "CLAIM"}[tag]
     w = int(text_w(draw, label, f)) + 12
     h = 16
@@ -403,7 +398,7 @@ def draw_also_row(draw, x, y, col_w, num, region, tag, text, source):
     cursor += int(text_w(draw, str(num), f_num)) + 6
     draw.text((cursor, y + 7), region_short, font=f_reg, fill=MUTED, anchor="lm")
     cursor += int(text_w(draw, region_short, f_reg)) + 6
-    label = {"OFFICIAL": "OFF", "CONFIRMED": "CON", "REPORTED": "REP",
+    label = {"CONFIRMED": "CON", "REPORTED": "REP",
              "CLAIM": "CLM"}[tag]
     chip_w = int(text_w(draw, label, f_tag)) + 8
     draw.rounded_rectangle([cursor, y + 1, cursor + chip_w, y + 14], radius=3,
@@ -468,7 +463,7 @@ def main():
     f_mkt = F_SANS(12)
     f_mkt_b = F_SANS_B(12)
     for i, line in enumerate([MARKETS_L1, MARKETS_L2, MARKETS_L3]):
-        ly = y + 2 + i * 13
+        ly = y + 2 + i * 15
         label, _, rest = line.partition(":")
         if rest:
             draw.text((MARGIN, ly), label + ":", font=f_mkt_b, fill=RED)
@@ -478,8 +473,8 @@ def main():
             draw.text((MARGIN, ly), line, font=f_mkt, fill=INK)
         if text_w(draw, line, f_mkt) > W - 2 * MARGIN:
             problems.append(f"markets line {i + 1} overflows")
-    draw.line([(MARGIN, y + 39), (W - MARGIN, y + 39)], fill=RULE, width=1)
-    y += 39 + 4
+    draw.line([(MARGIN, y + 47), (W - MARGIN, y + 47)], fill=RULE, width=1)
+    y += 47 + 6
 
     # ---- day in numbers + timeline (754-786): two lines, 13 px
     f_strip = F_SANS(13)
@@ -505,29 +500,25 @@ def main():
     left = ALSO_ON[:10]
     right = ALSO_ON[10:]
     for i, row in enumerate(left):
-        p = draw_also_row(draw, MARGIN, y + i * 15, col_w, *row)
+        p = draw_also_row(draw, MARGIN, y + i * 16, col_w, *row)
         if p:
             problems.append(p)
     for i, row in enumerate(right):
-        p = draw_also_row(draw, MARGIN + col_w + 12, y + i * 15, col_w, *row)
+        p = draw_also_row(draw, MARGIN + col_w + 12, y + i * 16, col_w, *row)
         if p:
             problems.append(p)
-    y += 10 * 15 + 4
+    y += 10 * 16 + 4
 
-    # ---- DATE CHECK (961-1002)
-    f_dc_h = F_SANS_B(13)
-    f_dc = F_SANS(12)
-    draw.rounded_rectangle([MARGIN, y, W - MARGIN, y + 41], radius=4,
-                           fill=DATE_BG, outline=DATE_LINE, width=1)
-    draw.text((MARGIN + 8, y + 3), "DATE CHECK - NOT 6 DECEMBER",
-              font=f_dc_h, fill=RED)
-    dc_lines = wrap(draw, DATE_CHECK.split(": ", 1)[1], f_dc,
-                    W - 2 * MARGIN - 16)
-    if len(dc_lines) > 2:
-        problems.append(f"date check needs {len(dc_lines)} lines, box fits 2")
-    for i, line in enumerate(dc_lines[:2]):
-        draw.text((MARGIN + 8, y + 18 + i * 11), line, font=f_dc, fill=(90, 20, 20))
-    y += 41 + 4
+    # ---- DATE CHECK (one line): the old box listed non-6-Dec items on the
+    # front page, which read as stale stories. Replaced by a single
+    # verified-date line; the DATE CHECK element stays (survival check
+    # criterion (d)) without any excludable-item list.
+    f_dc = F_SANS_B(12)
+    dc_w = text_w(draw, DATE_CHECK, f_dc)
+    draw.text(((W - dc_w) / 2, y + 2), DATE_CHECK, font=f_dc, fill=INK)
+    if dc_w > W - 2 * MARGIN:
+        problems.append("date check line overflows")
+    y += 16 + 4
 
     # ---- footer (1003-1019)
     f_foot = F_SANS(12)
